@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用订单合成案例逐层验证 JSON 语法、Schema 与业务完整性。">
+<title>结构化输出失败实验台</title>
+<link rel="stylesheet" href="./style.css">
+<body>
+<main>
+<header><span>Structured Output Lab</span><a href="https://github.com/FightJs/structured-output-lab">GitHub 源码 ↗</a></header>
+<h1>结构化输出失败实验台</h1>
+<p class="intro">一份订单可以通过 JSON 和 Schema 检查，却仍然漏掉商品。</p>
+<div class="workspace">
+<form id="lab">
+<label for="example">合成案例</label>
+<select id="example"></select>
+<label for="input">待检查的 JSON</label>
+<textarea id="input" rows="11" spellcheck="false" autocomplete="off"></textarea>
+<div class="actions">
+<button>运行检查</button>
+<button type="button" id="fixed">载入对照样例</button>
+<button type="button" id="download">下载合成案例</button>
+</div>
+</form>
+<section aria-labelledby="results-title">
+<h2 id="results-title">三层检查</h2>
+<ol id="results" aria-live="polite"></ol>
+</section>
+</div>
+<details>
+<summary>查看订单 Schema 和业务规则</summary>
+<p>演示订单预期包含 <code>BOOK</code> 和 <code>PEN</code>。业务规则逐项核对，允许额外商品。</p>
+<pre id="schema"></pre>
+</details>
+<footer>示例为人工合成。检查和编辑都在浏览器内完成，无需 API Key。</footer>
+</main>
+<script src="./app.js" defer></script>
+</body>
+</html>

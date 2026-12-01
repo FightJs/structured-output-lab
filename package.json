@@ -1,0 +1,14 @@
+{
+  "name": "structured-output-lab",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "build": "esbuild src.mjs --bundle --minify --outfile=site/app.js"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
